@@ -1,0 +1,201 @@
+# Zur Linde: mehrstufiges Anfrageformular (Mockup 08)
+# Schritt 1 Anlass & Newsletter (Dropdown + Radio) → Schritt 2 Kontaktdaten → Schritt 3 Übersicht → Danke-Seite
+type: Form
+identifier: anfrage
+prototypeName: standard
+label: 'Reservieren & Anfragen'
+renderingOptions:
+  submitButtonLabel: 'Anfrage absenden'
+finishers:
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Neue Anfrage: {anlass}'
+      recipients:
+        's2510456007@fhooe.at': 'Gasthaus Zur Linde'
+      senderAddress: 'noreply@s2510456007.student.kwmhgb.at'
+      senderName: 'Website Gasthaus Zur Linde'
+      replyToRecipients:
+        '{email}': '{vorname} {nachname}'
+      addHtmlPart: true
+      attachUploads: false
+  -
+    identifier: EmailToSender
+    options:
+      subject: 'Ihre Anfrage beim Gasthaus Zur Linde'
+      recipients:
+        '{email}': '{vorname} {nachname}'
+      senderAddress: 'noreply@s2510456007.student.kwmhgb.at'
+      senderName: 'Gasthaus Zur Linde'
+      addHtmlPart: true
+      attachUploads: false
+  -
+    identifier: Redirect
+    options:
+      # UID der Seite „Danke“
+      pageUid: '17'
+renderables:
+  -
+    type: Page
+    identifier: schritt-anlass
+    label: Anlass
+    renderingOptions:
+      stepTitle: 'Anlass & Newsletter'
+      previousButtonLabel: '← Zurück'
+      nextButtonLabel: 'Weiter →'
+    renderables:
+      -
+        type: SingleSelect
+        identifier: anlass
+        label: Anlass
+        properties:
+          prependOptionLabel: 'Bitte wählen …'
+          options:
+            Tischreservierung: Tischreservierung
+            Hochzeit: Hochzeit
+            Geburtstag: Geburtstag
+            Firmenfeier: Firmenfeier
+            Taufe: Taufe
+            Sonstiges: Sonstiges
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte wählen Sie einen Anlass.' }
+            - { code: 1221560718, message: 'Bitte wählen Sie einen Anlass.' }
+            - { code: 1347992400, message: 'Bitte wählen Sie einen Anlass.' }
+            - { code: 1347992453, message: 'Bitte wählen Sie einen Anlass.' }
+        validators:
+          - { identifier: NotEmpty }
+      -
+        type: RadioButton
+        identifier: newsletter
+        label: 'Newsletter mit Saison-Angeboten erhalten?'
+        defaultValue: Nein
+        properties:
+          renderFieldset: true
+          legendVisuallyHidden: false
+          options:
+            Ja: Ja
+            Nein: Nein
+        validators:
+          - { identifier: NotEmpty }
+  -
+    type: Page
+    identifier: schritt-kontakt
+    label: Kontakt
+    renderingOptions:
+      stepTitle: Kontaktdaten
+      previousButtonLabel: '← Zurück'
+      nextButtonLabel: 'Weiter →'
+    renderables:
+      -
+        type: GridRow
+        identifier: reihe-name
+        renderables:
+          -
+            type: Text
+            identifier: vorname
+            label: Vorname
+            properties:
+              fluidAdditionalAttributes: { required: required, autocomplete: given-name }
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: 6 } } }
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihren Vornamen an.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihren Vornamen an.' }
+            validators:
+              - { identifier: NotEmpty }
+          -
+            type: Text
+            identifier: nachname
+            label: Nachname
+            properties:
+              fluidAdditionalAttributes: { required: required, autocomplete: family-name }
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: 6 } } }
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihren Nachnamen an.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihren Nachnamen an.' }
+            validators:
+              - { identifier: NotEmpty }
+      -
+        type: Email
+        identifier: email
+        label: E-Mail
+        properties:
+          fluidAdditionalAttributes: { required: required, autocomplete: email }
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte geben Sie Ihre E-Mail-Adresse an.' }
+            - { code: 1221560718, message: 'Bitte geben Sie Ihre E-Mail-Adresse an.' }
+            - { code: 1221559976, message: 'Bitte geben Sie eine gültige E-Mail-Adresse an.' }
+        validators:
+          - { identifier: NotEmpty }
+          - { identifier: EmailAddress }
+      -
+        type: Telephone
+        identifier: telefon
+        label: Telefon
+        properties:
+          fluidAdditionalAttributes: { required: required, autocomplete: tel }
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte geben Sie Ihre Telefonnummer an.' }
+            - { code: 1221560718, message: 'Bitte geben Sie Ihre Telefonnummer an.' }
+            - { code: 1221565130, message: 'Bitte geben Sie eine gültige Telefonnummer an (nur Ziffern, Leerzeichen, + und -).' }
+        validators:
+          - { identifier: NotEmpty }
+          - { identifier: RegularExpression, options: { regularExpression: '/^\+?[0-9][0-9 \/\-]{5,19}$/' } }
+      -
+        type: Text
+        identifier: strasse
+        label: 'Straße & Hausnummer'
+        properties:
+          fluidAdditionalAttributes: { required: required, autocomplete: street-address }
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte geben Sie Straße und Hausnummer an.' }
+            - { code: 1221560718, message: 'Bitte geben Sie Straße und Hausnummer an.' }
+        validators:
+          - { identifier: NotEmpty }
+      -
+        type: GridRow
+        identifier: reihe-ort
+        renderables:
+          -
+            type: Text
+            identifier: plz
+            label: PLZ
+            properties:
+              fluidAdditionalAttributes: { required: required, autocomplete: postal-code, inputmode: numeric }
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: 4 } } }
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihre PLZ an.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihre PLZ an.' }
+                - { code: 1221565130, message: 'Die PLZ besteht aus 4 oder 5 Ziffern.' }
+            validators:
+              - { identifier: NotEmpty }
+              - { identifier: RegularExpression, options: { regularExpression: '/^[0-9]{4,5}$/' } }
+          -
+            type: Text
+            identifier: ort
+            label: Ort
+            properties:
+              fluidAdditionalAttributes: { required: required, autocomplete: address-level2 }
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: 8 } } }
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihren Ort an.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihren Ort an.' }
+            validators:
+              - { identifier: NotEmpty }
+      -
+        type: Checkbox
+        identifier: datenschutz
+        label: 'Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Daten zu.'
+        properties:
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte stimmen Sie der Datenschutzerklärung zu.' }
+            - { code: 1221560718, message: 'Bitte stimmen Sie der Datenschutzerklärung zu.' }
+        validators:
+          - { identifier: NotEmpty }
+  -
+    type: SummaryPage
+    identifier: schritt-uebersicht
+    label: Übersicht
+    renderingOptions:
+      stepTitle: Übersicht
+      previousButtonLabel: '← Zurück'
+      nextButtonLabel: 'Weiter →'

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf" date="2026-11-16T12:00:00Z" product-name="zur_linde">
+        <header/>
+        <body>
+            <trans-unit id="nav.reservieren">
+                <source>Book &amp; Enquire</source>
+            </trans-unit>
+            <trans-unit id="footer.hours.title">
+                <source>Opening hours</source>
+            </trans-unit>
+            <trans-unit id="footer.hours.line1">
+                <source>Wed–Sat 11:00–23:00</source>
+            </trans-unit>
+            <trans-unit id="footer.hours.line2">
+                <source>Sun 10:00–21:00</source>
+            </trans-unit>
+            <trans-unit id="footer.hours.line3">
+                <source>Closed Mon &amp; Tue</source>
+            </trans-unit>
+            <trans-unit id="footer.events.title">
+                <source>Events</source>
+            </trans-unit>
+            <trans-unit id="footer.events.rooms">
+                <source>Rooms &amp; celebrations →</source>
+            </trans-unit>
+            <trans-unit id="footer.events.gallery">
+                <source>Gallery →</source>
+            </trans-unit>
+            <trans-unit id="footer.events.faq">
+                <source>FAQ →</source>
+            </trans-unit>
+            <trans-unit id="footer.events.enquire">
+                <source>Book &amp; Enquire →</source>
+            </trans-unit>
+            <trans-unit id="footer.service.title">
+                <source>Service</source>
+            </trans-unit>
+            <trans-unit id="footer.service.imprint">
+                <source>Imprint</source>
+            </trans-unit>
+            <trans-unit id="footer.service.privacy">
+                <source>Privacy</source>
+            </trans-unit>
+            <trans-unit id="footer.service.language">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="footer.copyright.note">
+                <source>Fictional project for the CMS3 course</source>
+            </trans-unit>
+            <trans-unit id="news.readmore">
+                <source>Read more</source>
+            </trans-unit>
+            <trans-unit id="news.all">
+                <source>All news</source>
+            </trans-unit>
+            <trans-unit id="news.back">
+                <source>Back to overview</source>
+            </trans-unit>
+            <trans-unit id="news.filter.all">
+                <source>All</source>
+            </trans-unit>
+            <trans-unit id="room.enquire">
+                <source>Enquire</source>
+            </trans-unit>
+            <trans-unit id="compare.label">
+                <source>Compare then and now</source>
+            </trans-unit>
+            <trans-unit id="form.step">
+                <source>Step</source>
+            </trans-unit>
+            <trans-unit id="form.thanks">
+                <source>Thank you</source>
+            </trans-unit>
+            <trans-unit id="form.summary.intro">
+                <source>Please check your details before sending.</source>
+            </trans-unit>
+            <trans-unit id="form.summary.edit">
+                <source>Edit</source>
+            </trans-unit>
+            <trans-unit id="form.summary.yes">
+                <source>Yes</source>
+            </trans-unit>
+            <trans-unit id="login.kicker">
+                <source>Protected area</source>
+            </trans-unit>
+            <trans-unit id="login.title">
+                <source>Customer area</source>
+            </trans-unit>
+            <trans-unit id="login.intro">
+                <source>For booked celebrations: please log in with the access data you received after your booking.</source>
+            </trans-unit>
+            <trans-unit id="login.username">
+                <source>Username</source>
+            </trans-unit>
+            <trans-unit id="login.username.placeholder">
+                <source>e.g. hochzeit.muster</source>
+            </trans-unit>
+            <trans-unit id="login.password">
+                <source>Password</source>
+            </trans-unit>
+            <trans-unit id="login.submit">
+                <source>Log in</source>
+            </trans-unit>
+            <trans-unit id="login.forgot">
+                <source>Forgot password?</source>
+            </trans-unit>
+            <trans-unit id="login.error">
+                <source>Username or password is incorrect. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="login.loggedOut">
+                <source>You have been logged out.</source>
+            </trans-unit>
+            <trans-unit id="login.kicker">
+                <source>Protected area</source>
+            </trans-unit>
+            <trans-unit id="login.title">
+                <source>Customer area</source>
+            </trans-unit>
+            <trans-unit id="login.intro">
+                <source>For booked celebrations: please log in with the access data you received after your booking.</source>
+            </trans-unit>
+            <trans-unit id="login.username">
+                <source>Username</source>
+            </trans-unit>
+            <trans-unit id="login.username.placeholder">
+                <source>e.g. hochzeit.muster</source>
+            </trans-unit>
+            <trans-unit id="login.password">
+                <source>Password</source>
+            </trans-unit>
+            <trans-unit id="login.submit">
+                <source>Log in</source>
+            </trans-unit>
+            <trans-unit id="login.forgot">
+                <source>Forgot password?</source>
+            </trans-unit>
+            <trans-unit id="login.error">
+                <source>Username or password is incorrect. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="login.loggedOut">
+                <source>You have been logged out.</source>
+            </trans-unit>
+            <trans-unit id="login.welcome">
+                <source>Welcome!</source>
+            </trans-unit>
+            <trans-unit id="login.logout">
+                <source>Log out</source>
+            </trans-unit>
+            <trans-unit id="footer.service.customer">
+                <source>Customer area →</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

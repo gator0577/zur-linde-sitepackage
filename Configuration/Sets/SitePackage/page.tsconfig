@@ -1,0 +1,50 @@
+# ======================================================================
+# Zur Linde – Page TSconfig
+# ======================================================================
+
+# Rich-Text-Editor: eigenes Preset (Configuration/RTE/Default.yaml)
+RTE.default.preset = zur_linde
+
+# Übersetzungen ohne Vorsatz „[Translate to …]“ anlegen
+TCEMAIN.translateToMessage =
+
+# ----------------------------------------------------------------------
+# Layouts für Inhaltselemente (Feld „Layout“)
+# ----------------------------------------------------------------------
+TCEFORM.tt_content.layout.addItems {
+    # Text & Bild mit Rundbogen-Bild (Templates/ContentElements/Textpic*.html)
+    20 = Rundbogen-Bild
+    # File Links (Templates/ContentElements/Uploads.html)
+    30 = Download-Button
+    31 = Download-Liste
+}
+
+# ----------------------------------------------------------------------
+# Frame-Klassen (Feld „Frame“) – Styling in _content.scss
+# ----------------------------------------------------------------------
+TCEFORM.tt_content.frame_class.addItems {
+    infokarte = Infokarte
+    seitenkopf = Seitenkopf
+    unterlagen = Unterlagen
+    faq = FAQ
+    galerie = Galerie
+    hinweis = Hinweis (klein, grau)
+    rechtstext = Rechtstext
+    kundenbereich = Kundenbereich (Unterlagen + Kontakt)
+}
+
+# ----------------------------------------------------------------------
+# Tabellen-Klassen (Feld „Table class“)
+# ----------------------------------------------------------------------
+TCEFORM.tt_content.table_class.addItems {
+    speisekarte = Speisekarte
+    allergene = Allergene
+}
+
+# ----------------------------------------------------------------------
+# News: Template-Layouts für das Plugin
+# ----------------------------------------------------------------------
+tx_news.templateLayouts {
+    10 = Startseite: Karten mit „Alle News“
+    20 = Detailseite: Weitere Meldungen
+}

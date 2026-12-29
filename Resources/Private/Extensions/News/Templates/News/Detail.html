@@ -1,0 +1,67 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Detail" />
+<!--
+    Zur Linde: News-Detailansicht
+    Aufbau: Datum · Kategorie, Titel, Teaser, Bild, Text, Buttons „Reservieren & Anfragen“ + „Zurück zur Übersicht“
+-->
+<f:section name="content">
+  <f:if condition="{newsItem}">
+    <n:format.nothing>
+      <n:excludeDisplayedNews newsItem="{newsItem}" />
+      <f:if condition="{settings.detail.showMetaTags}">
+        <f:render partial="Detail/Opengraph" arguments="{newsItem: newsItem, settings: settings}" />
+      </f:if>
+      <n:titleTag><f:format.htmlentitiesDecode>{f:if(condition: newsItem.alternativeTitle, then: newsItem.alternativeTitle, else: newsItem.title)}</f:format.htmlentitiesDecode></n:titleTag>
+    </n:format.nothing>
+
+    <article class="news-detail">
+      <p class="news-detail-meta">
+        <time datetime="{f:format.date(date: newsItem.datetime, format: 'Y-m-d')}" itemprop="datePublished">
+          <f:format.date format="d.m.Y">{newsItem.datetime}</f:format.date>
+        </time>
+        <f:if condition="{newsItem.firstCategory}"> · {newsItem.firstCategory.title}</f:if>
+      </p>
+
+      <h1 class="news-detail-title" itemprop="headline">{newsItem.title}</h1>
+
+      <f:if condition="{newsItem.teaser}">
+        <div class="news-detail-lead" itemprop="description">
+          <f:format.html>{newsItem.teaser}</f:format.html>
+        </div>
+      </f:if>
+
+      <f:if condition="{newsItem.media.0}">
+        <figure class="news-detail-image">
+          <f:image image="{newsItem.media.0}" width="1200c" height="675c"
+                   alt="{f:if(condition: newsItem.media.0.originalResource.alternative, then: newsItem.media.0.originalResource.alternative, else: newsItem.title)}" />
+          <f:if condition="{newsItem.media.0.originalResource.description}">
+            <figcaption>{newsItem.media.0.originalResource.description}</figcaption>
+          </f:if>
+        </figure>
+      </f:if>
+
+      <div class="news-detail-text" itemprop="articleBody">
+        <f:format.html>{newsItem.bodytext}</f:format.html>
+      </div>
+
+      <f:if condition="{newsItem.contentElements}">
+        <f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}</f:cObject>
+      </f:if>
+
+      <div class="news-detail-actions">
+        <f:comment>UID 16 = Seite „Reservieren &amp; Anfragen“ (wie im Header-Partial MainAfter.html)</f:comment>
+        <f:link.page pageUid="16" class="btn btn-primary">
+          <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:nav.reservieren" />
+        </f:link.page>
+        <f:if condition="{settings.backPid}">
+          <f:link.page pageUid="{settings.backPid}" class="btn btn-outline-primary">
+            <span aria-hidden="true">←</span> <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:news.back" />
+          </f:link.page>
+        </f:if>
+      </div>
+    </article>
+  </f:if>
+</f:section>
+</html>

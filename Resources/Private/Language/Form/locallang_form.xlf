@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:zur_linde/Resources/Private/Language/Form/locallang_form.xlf" date="2026-12-29T19:30:00Z" product-name="zur_linde">
+        <header/>
+        <body>
+            <trans-unit id="anfrage.element.anfrage.renderingOptions.submitButtonLabel">
+                <source>Send enquiry</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-anlass.properties.label">
+                <source>Occasion</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-anlass.renderingOptions.stepTitle">
+                <source>Occasion &amp; newsletter</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-anlass.renderingOptions.previousButtonLabel">
+                <source>← Back</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-anlass.renderingOptions.nextButtonLabel">
+                <source>Next →</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-kontakt.properties.label">
+                <source>Contact</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-kontakt.renderingOptions.stepTitle">
+                <source>Contact details</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-kontakt.renderingOptions.previousButtonLabel">
+                <source>← Back</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-kontakt.renderingOptions.nextButtonLabel">
+                <source>Next →</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-uebersicht.properties.label">
+                <source>Summary</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-uebersicht.renderingOptions.stepTitle">
+                <source>Summary</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-uebersicht.renderingOptions.previousButtonLabel">
+                <source>← Back</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.schritt-uebersicht.renderingOptions.nextButtonLabel">
+                <source>Next →</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.label">
+                <source>Occasion</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.prependOptionLabel">
+                <source>Please choose …</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Tischreservierung">
+                <source>Table reservation</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Hochzeit">
+                <source>Wedding</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Geburtstag">
+                <source>Birthday</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Firmenfeier">
+                <source>Company party</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Taufe">
+                <source>Christening</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.anlass.properties.options.Sonstiges">
+                <source>Other</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.anlass.1221560910">
+                <source>Please choose an occasion.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.anlass.1221560718">
+                <source>Please choose an occasion.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.anlass.1347992400">
+                <source>Please choose an occasion.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.anlass.1347992453">
+                <source>Please choose an occasion.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.newsletter.properties.label">
+                <source>Would you like to receive our newsletter with seasonal offers?</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.newsletter.properties.options.Ja">
+                <source>Yes</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.newsletter.properties.options.Nein">
+                <source>No</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.vorname.properties.label">
+                <source>First name</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.vorname.1221560910">
+                <source>Please enter your first name.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.vorname.1221560718">
+                <source>Please enter your first name.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.nachname.properties.label">
+                <source>Last name</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.nachname.1221560910">
+                <source>Please enter your last name.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.nachname.1221560718">
+                <source>Please enter your last name.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.email.properties.label">
+                <source>Email</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.email.1221560910">
+                <source>Please enter your email address.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.email.1221560718">
+                <source>Please enter your email address.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.email.1221559976">
+                <source>Please enter a valid email address.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.telefon.properties.label">
+                <source>Phone</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.telefon.1221560910">
+                <source>Please enter your phone number.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.telefon.1221560718">
+                <source>Please enter your phone number.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.telefon.1221565130">
+                <source>Please enter a valid phone number (digits, spaces, + and - only).</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.strasse.properties.label">
+                <source>Street &amp; house number</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.strasse.1221560910">
+                <source>Please enter your street and house number.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.strasse.1221560718">
+                <source>Please enter your street and house number.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.plz.properties.label">
+                <source>Postcode</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.plz.1221560910">
+                <source>Please enter your postcode.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.plz.1221560718">
+                <source>Please enter your postcode.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.plz.1221565130">
+                <source>The postcode consists of 4 or 5 digits.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.ort.properties.label">
+                <source>Town</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.ort.1221560910">
+                <source>Please enter your town.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.ort.1221560718">
+                <source>Please enter your town.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.element.datenschutz.properties.label">
+                <source>I have read the privacy policy and agree to the processing of my data.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.datenschutz.1221560910">
+                <source>Please agree to the privacy policy.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.validation.error.datenschutz.1221560718">
+                <source>Please agree to the privacy policy.</source>
+            </trans-unit>
+            <trans-unit id="anfrage.finisher.EmailToSender.subject">
+                <source>Your enquiry at Gasthaus Zur Linde</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,40 @@
+// CI-Farben Gasthaus Zur Linde
+$tannengruen:        #2F4A3A;
+$tannengruen-dunkel: #24392D;
+$creme:              #F5EFE4;
+$creme-dunkel:       #EFE6D6;
+$altgold:            #B08D57;
+$gold-hell:          #D9C49E;
+$anthrazit:          #2B2B2B;
+$grau:               #6B6B6B;
+$linie:              #E3D9C6;
+$papier:             #FFFDF9;
+
+// Bootstrap-Variablen
+$primary:    $tannengruen;
+$secondary:  $altgold;
+$body-bg:    $papier;
+$body-color: $anthrazit;
+$link-color: $tannengruen;
+
+// Schriften: Inter für Text, Playfair Display für H1/H2
+$font-family-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+$headings-font-family:   'Playfair Display', Georgia, serif;
+$headings-font-weight:   700;
+$headings-color:         $tannengruen;
+
+$border-radius: 12px;
+
+// Footer-Farben (Bootstrap Package: footer-section-content / -meta)
+$footer-sections: (
+        'content': (
+                'background': $tannengruen,
+                'color':      $creme,
+                'link-color': $creme
+        ),
+        'meta': (
+                'background': $tannengruen-dunkel,
+                'color':      $gold-hell,
+                'link-color': $creme
+        )
+);

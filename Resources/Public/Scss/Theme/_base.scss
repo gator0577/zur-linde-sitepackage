@@ -1,0 +1,25 @@
+// Grundstil laut Design-Konzept
+body {
+  font-family: $font-family-sans-serif;
+}
+
+// Ab H3: Inter statt Playfair
+h3, h4, h5, h6,
+.h3, .h4, .h5, .h6 {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  color: $anthrazit;
+}
+
+// Buttons vollständig abgerundet
+.btn {
+  border-radius: 50rem;
+  font-weight: 600;
+  padding: .6rem 1.5rem;
+}
+
+// Sekundärer Button: Tannengrün-Kontur, transparent
+.btn-outline-primary {
+  --bs-btn-color: #{$tannengruen};
+  --bs-btn-border-color: #{$tannengruen};
+}

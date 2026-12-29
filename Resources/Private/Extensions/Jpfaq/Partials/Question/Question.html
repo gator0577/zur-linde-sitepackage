@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Zur Linde: eine Frage als Akkordeon-Eintrag (Override von EXT:jpfaq Partials/Question/Question.html)
+    name="faq-…" gruppiert die Einträge eines Plugins: öffnet man eine Frage, schließt sich die vorherige.
+    Die schema.org-Auszeichnung (Question / acceptedAnswer) aus dem Original bleibt erhalten.
+-->
+<details class="faq-item" name="faq-{currentUid}" {f:if(condition: open, then: 'open')}
+         itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+    <summary class="faq-frage">
+        <span itemprop="name">{question.question}</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="faq-antwort" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <div itemprop="text">
+            <f:if condition="{question.answer}">
+                <f:format.html>{question.answer}</f:format.html>
+            </f:if>
+            <f:if condition="{question.additionalContentAnswer}">
+                <f:cObject typoscriptObjectPath="lib.tx_jpfaq.contentElementRendering">{question.contentElementIdList}</f:cObject>
+            </f:if>
+        </div>
+    </div>
+</details>
+</html>

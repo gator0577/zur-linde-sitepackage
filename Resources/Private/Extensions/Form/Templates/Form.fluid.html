@@ -1,0 +1,56 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Zur Linde: Formular-Rahmen (Override von EXT:form Templates/Form.fluid.html)
+    Ergänzt eine Karte mit Dachzeile „Schritt X – …“ und einer Schrittanzeige (Anlass – Kontakt – Übersicht – Danke).
+    Die Schritte kommen aus den Seiten der Formulardefinition, „Danke“ ist die Danke-Seite nach dem Absenden.
+-->
+<formvh:renderRenderable renderable="{form}">
+    <f:for each="{form.pages}" as="step" iteration="stepIterator">
+        <f:if condition="{step.index} == {form.currentPage.index}">
+            <f:variable name="stepNumber" value="{stepIterator.cycle}" />
+        </f:if>
+    </f:for>
+
+    <div class="anfrage-karte">
+        <p class="anfrage-kicker">
+            <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:form.step" /> {stepNumber} –
+            {formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'stepTitle')}
+        </p>
+
+        <ol class="anfrage-schritte">
+            <f:for each="{form.pages}" as="step">
+                <f:if condition="{step.index} < {form.currentPage.index}">
+                    <f:then><li class="anfrage-schritt is-done"></f:then>
+                    <f:else if="{step.index} == {form.currentPage.index}"><li class="anfrage-schritt is-current" aria-current="step"></f:else>
+                    <f:else><li class="anfrage-schritt"></f:else>
+                </f:if>
+                    <span class="anfrage-schritt-nr" aria-hidden="true"></span>
+                    <span class="anfrage-schritt-label">{formvh:translateElementProperty(element: step, property: 'label')}</span>
+                </li>
+            </f:for>
+            <li class="anfrage-schritt">
+                <span class="anfrage-schritt-nr" aria-hidden="true"></span>
+                <span class="anfrage-schritt-label"><f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:form.thanks" /></span>
+            </li>
+        </ol>
+
+        <formvh:form
+            object="{form}"
+            action="{form.renderingOptions.controllerAction}"
+            method="{form.renderingOptions.httpMethod}"
+            id="{form.identifier}"
+            section="{form.identifier}"
+            enctype="{form.renderingOptions.httpEnctype}"
+            addQueryString="{form.renderingOptions.addQueryString}"
+            argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}"
+            additionalParams="{form.renderingOptions.additionalParams}"
+            additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}"
+        >
+            <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage}" />
+            <div class="{form.renderingOptions.formNavigation.navigationWrapperClassAttribute}">
+                <f:render partial="Form/Navigation" arguments="{form: form}" />
+            </div>
+        </formvh:form>
+    </div>
+</formvh:renderRenderable>
+</html>

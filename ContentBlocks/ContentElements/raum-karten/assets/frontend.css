@@ -1,0 +1,55 @@
+/* Zur Linde – Content Block „Raum-Karten“ (Mockup 04) */
+.frame-type-zurlinde_raumkarten .frame-header { margin-bottom: 1.5rem; }
+.frame-type-zurlinde_raumkarten .frame-header h2.element-header { font-size: 1.75rem; margin-bottom: 0; }
+
+.raum-karten {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .raum-karten { grid-template-columns: repeat(3, 1fr); }
+}
+.raum-karte {
+    display: flex;
+    flex-direction: column;
+    background: #FFFDF9;
+    border: 1px solid #E3D9C6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.raum-karte-bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+.raum-karte-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+.raum-karte-titel {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2B2B2B;
+    margin: 0 0 .25rem;
+}
+.raum-karte-personen {
+    font-size: .875rem;
+    font-weight: 500;
+    color: #2B2B2B;
+    margin: 0 0 .35rem;
+}
+.raum-karte-text {
+    font-size: .8125rem;
+    color: #6B6B6B;
+    margin: 0 0 1.25rem;
+}
+.raum-karte-button {
+    align-self: flex-start;
+    margin-top: auto;
+}

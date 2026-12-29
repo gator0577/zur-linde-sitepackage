@@ -1,0 +1,36 @@
+{
+    "name": "fhooe/zur-linde",
+    "type": "typo3-cms-extension",
+    "description": "Sitepackage für die Website des Gasthaus Zur Linde (TYPO3 14, Bootstrap Package)",
+    "homepage": "https://www.fh-ooe.at/",
+    "license": [
+        "GPL-2.0-or-later"
+    ],
+    "keywords": [
+        "TYPO3 CMS"
+    ],
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Clemens Gartlehner",
+            "email": "s2510456007@fhooe.at",
+            "homepage": "https://www.fh-ooe.at/"
+        }
+    ],
+    "require": {
+        "bk2k/bootstrap-package": "^16.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fhooe\\ZurLinde\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "zur_linde",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}

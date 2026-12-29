@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Zur Linde: Übersicht vor dem Absenden (Override von EXT:form Partials/SummaryPage.fluid.html)
+    Eine Karte pro Formularschritt mit allen eingegebenen Werten.
+    „Bearbeiten“ springt über __currentPage direkt zurück zu diesem Schritt; die Eingaben bleiben erhalten.
+-->
+<formvh:renderRenderable renderable="{page}">
+    <p class="anfrage-intro"><f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:form.summary.intro" /></p>
+
+    <f:for each="{page.rootForm.pages}" as="formPage">
+        <f:if condition="{formPage.type} != 'SummaryPage'">
+            <section class="anfrage-uebersicht">
+                <header class="anfrage-uebersicht-kopf">
+                    <h3>{formvh:translateElementProperty(element: formPage, property: 'label')}</h3>
+                    <f:form.button property="__currentPage" value="{formPage.index}" formnovalidate="formnovalidate" class="anfrage-bearbeiten">
+                        <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:form.summary.edit" />
+                    </f:form.button>
+                </header>
+                <dl class="anfrage-uebersicht-liste">
+                    <formvh:renderAllFormValues renderable="{formPage}" as="formValue">
+                        <f:if condition="{formValue.isSection}">
+                            <f:else>
+                                <div class="anfrage-uebersicht-zeile">
+                                    <dt>{formvh:translateElementProperty(element: formValue.element, property: 'label') -> f:sanitize.html() -> f:transform.html()}</dt>
+                                    <dd>
+                                        <f:if condition="{formValue.value}">
+                                            <f:then>
+                                                <f:if condition="{formValue.element.type} == 'Checkbox'">
+                                                    <f:then><f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:form.summary.yes" /></f:then>
+                                                    <f:else><f:format.nl2br>{formValue.processedValue}</f:format.nl2br></f:else>
+                                                </f:if>
+                                            </f:then>
+                                            <f:else>–</f:else>
+                                        </f:if>
+                                    </dd>
+                                </div>
+                            </f:else>
+                        </f:if>
+                    </formvh:renderAllFormValues>
+                </dl>
+            </section>
+        </f:if>
+    </f:for>
+</formvh:renderRenderable>
+</html>

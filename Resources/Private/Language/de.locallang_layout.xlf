@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf" date="2026-11-16T12:00:00Z" product-name="zur_linde">
+        <header/>
+        <body>
+            <trans-unit id="nav.reservieren">
+                <source>Book &amp; Enquire</source>
+                <target>Reservieren &amp; Anfragen</target>
+            </trans-unit>
+            <trans-unit id="footer.hours.title">
+                <source>Opening hours</source>
+                <target>Öffnungszeiten</target>
+            </trans-unit>
+            <trans-unit id="footer.hours.line1">
+                <source>Wed–Sat 11:00–23:00</source>
+                <target>Mi–Sa 11:00–23:00</target>
+            </trans-unit>
+            <trans-unit id="footer.hours.line2">
+                <source>Sun 10:00–21:00</source>
+                <target>So 10:00–21:00</target>
+            </trans-unit>
+            <trans-unit id="footer.hours.line3">
+                <source>Closed Mon &amp; Tue</source>
+                <target>Mo &amp; Di Ruhetag</target>
+            </trans-unit>
+            <trans-unit id="footer.events.title">
+                <source>Events</source>
+                <target>Events</target>
+            </trans-unit>
+            <trans-unit id="footer.events.rooms">
+                <source>Rooms &amp; celebrations →</source>
+                <target>Räume &amp; Feiern →</target>
+            </trans-unit>
+            <trans-unit id="footer.events.gallery">
+                <source>Gallery →</source>
+                <target>Galerie →</target>
+            </trans-unit>
+            <trans-unit id="footer.events.faq">
+                <source>FAQ →</source>
+                <target>FAQ →</target>
+            </trans-unit>
+            <trans-unit id="footer.events.enquire">
+                <source>Book &amp; Enquire →</source>
+                <target>Reservieren &amp; Anfragen →</target>
+            </trans-unit>
+            <trans-unit id="footer.service.title">
+                <source>Service</source>
+                <target>Service</target>
+            </trans-unit>
+            <trans-unit id="footer.service.imprint">
+                <source>Imprint</source>
+                <target>Impressum</target>
+            </trans-unit>
+            <trans-unit id="footer.service.privacy">
+                <source>Privacy</source>
+                <target>Datenschutz</target>
+            </trans-unit>
+            <trans-unit id="footer.service.language">
+                <source>Language</source>
+                <target>Sprache</target>
+            </trans-unit>
+            <trans-unit id="footer.copyright.note">
+                <source>Fictional project for the CMS3 course</source>
+                <target>Fiktives Projekt im Rahmen der LV CMS3</target>
+            </trans-unit>
+            <trans-unit id="news.readmore">
+                <source>Read more</source>
+                <target>Weiterlesen</target>
+            </trans-unit>
+            <trans-unit id="news.all">
+                <source>All news</source>
+                <target>Alle News</target>
+            </trans-unit>
+            <trans-unit id="news.back">
+                <source>Back to overview</source>
+                <target>Zurück zur Übersicht</target>
+            </trans-unit>
+            <trans-unit id="news.filter.all">
+                <source>All</source>
+                <target>Alle</target>
+            </trans-unit>
+            <trans-unit id="room.enquire">
+                <source>Enquire</source>
+                <target>Anfragen</target>
+            </trans-unit>
+            <trans-unit id="compare.label">
+                <source>Compare then and now</source>
+                <target>Damals und heute vergleichen</target>
+            </trans-unit>
+            <trans-unit id="form.step">
+                <source>Step</source>
+                <target>Schritt</target>
+            </trans-unit>
+            <trans-unit id="form.thanks">
+                <source>Thank you</source>
+                <target>Danke</target>
+            </trans-unit>
+            <trans-unit id="form.summary.intro">
+                <source>Please check your details before sending.</source>
+                <target>Bitte prüfen Sie Ihre Angaben vor dem Absenden.</target>
+            </trans-unit>
+            <trans-unit id="form.summary.edit">
+                <source>Edit</source>
+                <target>Bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="form.summary.yes">
+                <source>Yes</source>
+                <target>Ja</target>
+            </trans-unit>
+            <trans-unit id="login.kicker">
+                <source>Protected area</source>
+                <target>Geschützter Bereich</target>
+            </trans-unit>
+            <trans-unit id="login.title">
+                <source>Customer area</source>
+                <target>Kundenbereich</target>
+            </trans-unit>
+            <trans-unit id="login.intro">
+                <source>For booked celebrations: please log in with the access data you received after your booking.</source>
+                <target>Für gebuchte Feiern: Melden Sie sich mit den Zugangsdaten an, die Sie nach Ihrer Buchung erhalten haben.</target>
+            </trans-unit>
+            <trans-unit id="login.username">
+                <source>Username</source>
+                <target>Benutzername</target>
+            </trans-unit>
+            <trans-unit id="login.username.placeholder">
+                <source>e.g. hochzeit.muster</source>
+                <target>z. B. hochzeit.muster</target>
+            </trans-unit>
+            <trans-unit id="login.password">
+                <source>Password</source>
+                <target>Passwort</target>
+            </trans-unit>
+            <trans-unit id="login.submit">
+                <source>Log in</source>
+                <target>Anmelden</target>
+            </trans-unit>
+            <trans-unit id="login.forgot">
+                <source>Forgot password?</source>
+                <target>Passwort vergessen?</target>
+            </trans-unit>
+            <trans-unit id="login.error">
+                <source>Username or password is incorrect. Please try again.</source>
+                <target>Benutzername oder Passwort ist falsch. Bitte versuchen Sie es erneut.</target>
+            </trans-unit>
+            <trans-unit id="login.loggedOut">
+                <source>You have been logged out.</source>
+                <target>Sie wurden abgemeldet.</target>
+            </trans-unit>
+            <trans-unit id="login.kicker">
+                <source>Protected area</source>
+                <target>Geschützter Bereich</target>
+            </trans-unit>
+            <trans-unit id="login.title">
+                <source>Customer area</source>
+                <target>Kundenbereich</target>
+            </trans-unit>
+            <trans-unit id="login.intro">
+                <source>For booked celebrations: please log in with the access data you received after your booking.</source>
+                <target>Für gebuchte Feiern: Melden Sie sich mit den Zugangsdaten an, die Sie nach Ihrer Buchung erhalten haben.</target>
+            </trans-unit>
+            <trans-unit id="login.username">
+                <source>Username</source>
+                <target>Benutzername</target>
+            </trans-unit>
+            <trans-unit id="login.username.placeholder">
+                <source>e.g. hochzeit.muster</source>
+                <target>z. B. hochzeit.muster</target>
+            </trans-unit>
+            <trans-unit id="login.password">
+                <source>Password</source>
+                <target>Passwort</target>
+            </trans-unit>
+            <trans-unit id="login.submit">
+                <source>Log in</source>
+                <target>Anmelden</target>
+            </trans-unit>
+            <trans-unit id="login.forgot">
+                <source>Forgot password?</source>
+                <target>Passwort vergessen?</target>
+            </trans-unit>
+            <trans-unit id="login.error">
+                <source>Username or password is incorrect. Please try again.</source>
+                <target>Benutzername oder Passwort ist falsch. Bitte versuchen Sie es erneut.</target>
+            </trans-unit>
+            <trans-unit id="login.loggedOut">
+                <source>You have been logged out.</source>
+                <target>Sie wurden abgemeldet.</target>
+            </trans-unit>
+            <trans-unit id="login.welcome">
+                <source>Welcome!</source>
+                <target>Willkommen!</target>
+            </trans-unit>
+            <trans-unit id="login.logout">
+                <source>Log out</source>
+                <target>Abmelden</target>
+            </trans-unit>
+            <trans-unit id="footer.service.customer">
+                <source>Customer area →</source>
+                <target>Kundenbereich →</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

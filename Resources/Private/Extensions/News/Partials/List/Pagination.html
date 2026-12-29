@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Zur Linde: Seitennavigation der News-Liste ( ‹ 1 2 3 › )
+    Basis: Pagination-Partial der News-Extension (Bootstrap 5), Pfeile statt Text
+-->
+<f:if condition="{pagination.allPageNumbers -> f:count()} > 1">
+    <nav class="news-pagination" aria-label="Pagination">
+        <ul class="pagination">
+            <f:if condition="{pagination.previousPageNumber} && {pagination.previousPageNumber} >= {pagination.firstPageNumber}">
+                <li class="page-item previous">
+                    <a href="{f:uri.action(action: actionName, arguments: {currentPage: pagination.previousPageNumber}, addQueryString: 'untrusted')}" class="page-link" aria-label="{f:translate(key: 'widget.pagination.previous', extensionName: 'fluid')}">‹</a>
+                </li>
+            </f:if>
+            <f:for each="{pagination.allPageNumbers}" as="page">
+                <f:if condition="{page} == {paginator.currentPageNumber}">
+                    <f:then>
+                        <li class="page-item active"><span class="page-link" aria-current="page">{page}</span></li>
+                    </f:then>
+                    <f:else>
+                        <li class="page-item">
+                            <a href="{f:uri.action(action: actionName, arguments: {currentPage: page}, addQueryString: 'untrusted')}" class="page-link">{page}</a>
+                        </li>
+                    </f:else>
+                </f:if>
+            </f:for>
+            <f:if condition="{pagination.nextPageNumber} && {pagination.nextPageNumber} <= {pagination.lastPageNumber}">
+                <li class="page-item next">
+                    <a href="{f:uri.action(action: actionName, arguments: {currentPage: pagination.nextPageNumber}, addQueryString: 'untrusted')}" class="page-link" aria-label="{f:translate(key: 'widget.pagination.next', extensionName: 'fluid')}">›</a>
+                </li>
+            </f:if>
+        </ul>
+    </nav>
+</f:if>
+</html>

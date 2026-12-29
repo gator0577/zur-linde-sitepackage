@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:bk2k="http://typo3.org/ns/BK2K/BootstrapPackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    Zur Linde: eigenes CE „Raum-Karten“ (Content Block)
+    Rahmen über den Frame-ViewHelper des Bootstrap Package, damit Abstände und Hintergrund
+    aus dem Reiter „Appearance“ wie bei allen anderen Elementen funktionieren.
+</f:comment>
+<f:asset.css identifier="zurlinde-raum-karten" href="{cb:assetPath()}/frontend.css" />
+
+<bk2k:frame id="c{data.uid}" type="zurlinde_raumkarten"
+            frameClass="{data.frame_class}"
+            spaceBefore="{data.space_before_class}"
+            spaceAfter="{data.space_after_class}"
+            backgroundColor="{data.background}">
+
+    <f:if condition="{data.header}">
+        <div class="frame-header">
+            <h2 class="element-header">{data.header}</h2>
+        </div>
+    </f:if>
+
+    <div class="raum-karten">
+        <f:for each="{data.rooms}" as="room">
+            <article class="raum-karte">
+                <f:if condition="{room.image}">
+                    <f:image image="{room.image}" width="760c" height="507c" class="raum-karte-bild"
+                             alt="{f:if(condition: room.image.alternative, then: room.image.alternative, else: room.room_name)}"
+                             loading="lazy" />
+                </f:if>
+                <div class="raum-karte-body">
+                    <h3 class="raum-karte-titel">{room.room_name}</h3>
+                    <f:if condition="{room.capacity}">
+                        <p class="raum-karte-personen">{room.capacity}</p>
+                    </f:if>
+                    <f:if condition="{room.info}">
+                        <p class="raum-karte-text"><f:format.nl2br>{room.info}</f:format.nl2br></p>
+                    </f:if>
+                    <f:if condition="{room.link}">
+                        <f:link.typolink parameter="{room.link}" class="btn btn-outline-primary btn-sm raum-karte-button">
+                            <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:room.enquire" />
+                        </f:link.typolink>
+                    </f:if>
+                </div>
+            </article>
+        </f:for>
+    </div>
+</bk2k:frame>
+</html>

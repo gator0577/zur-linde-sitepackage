@@ -1,0 +1,29 @@
+plugin.bootstrap_package.settings.scss.primary: '#2f4a3a'
+plugin.bootstrap_package.settings.scss.secondary: '#b08d57'
+plugin.bootstrap_package.settings.scss.light: '#f5efe4'
+plugin.bootstrap_package.view.layoutRootPath: 'EXT:zur_linde/Resources/Private/Layouts/'
+plugin.bootstrap_package.view.partialRootPath: 'EXT:zur_linde/Resources/Private/Partials/'
+plugin.bootstrap_package.view.templateRootPath: 'EXT:zur_linde/Resources/Private/Templates/'
+
+plugin.bootstrap_package_contentelements.view.layoutRootPath: 'EXT:zur_linde/Resources/Private/Layouts/ContentElements/'
+plugin.bootstrap_package_contentelements.view.partialRootPath: 'EXT:zur_linde/Resources/Private/Partials/ContentElements/'
+plugin.bootstrap_package_contentelements.view.templateRootPath: 'EXT:zur_linde/Resources/Private/Templates/ContentElements/'
+
+page.logo.file: 'EXT:zur_linde/Resources/Public/Images/logo-zur-linde.svg'
+page.logo.fileInverted: 'EXT:zur_linde/Resources/Public/Images/logo-zur-linde-negativ.svg'
+page.logo.width: 192
+page.logo.height: 64
+page.logo.alt: 'Gasthaus Zur Linde'
+page.logo.linktitle: 'Gasthaus Zur Linde – Startseite'
+
+page.favicon.file: 'EXT:zur_linde/Resources/Public/Icons/favicon.svg'
+
+page.theme.googleFont.enable: false
+
+page.fluidtemplate.layoutRootPath: 'EXT:zur_linde/Resources/Private/Layouts/Page/'
+page.fluidtemplate.partialRootPath: 'EXT:zur_linde/Resources/Private/Partials/Page/'
+page.fluidtemplate.templateRootPath: 'EXT:zur_linde/Resources/Private/Templates/Page/'
+news.view.templateRootPath: 'EXT:zur_linde/Resources/Private/Extensions/News/Templates/'
+news.view.partialRootPath: 'EXT:zur_linde/Resources/Private/Extensions/News/Partials/'
+
+page.theme.breadcrumb.enableLevel: 1

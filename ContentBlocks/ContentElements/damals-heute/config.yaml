@@ -1,0 +1,35 @@
+# Eigenes Content-Element 2: Damals & Heute (Bildvergleich mit Schieberegler, eigenes JavaScript)
+name: zurlinde/damals-heute
+typeName: zurlinde_damalsheute
+title: 'Damals & Heute (Bildvergleich)'
+description: 'Zwei Bilder übereinander, ein Schieberegler zeigt links „damals“ und rechts „heute“'
+group: default
+basics:
+  - TYPO3/Appearance
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: background
+    type: Select
+    renderType: selectSingle
+    label: 'Hintergrund'
+    default: none
+    items:
+      - label: 'Kein Hintergrund'
+        value: none
+      - label: 'Creme (light)'
+        value: light
+  - identifier: image_before
+    type: File
+    label: 'Bild damals (links)'
+    allowed: common-image-types
+    minitems: 1
+    maxitems: 1
+    relationship: oneToOne
+  - identifier: image_after
+    type: File
+    label: 'Bild heute (rechts)'
+    allowed: common-image-types
+    minitems: 1
+    maxitems: 1
+    relationship: oneToOne

@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Zur Linde: wird vom Bootstrap Package direkt nach dem Hauptmenü gerendert.
+    Rechts in der Navigation: Button "Reservieren & Anfragen" und ganz rechts der Sprachumschalter.
+    UID der Seite "Reservieren & Anfragen" -> bei Bedarf anpassen (im Backend: [pages:NN]).
+</f:comment>
+<f:variable name="reservierenUid" value="16" />
+<div class="navbar-actions">
+    <f:link.page pageUid="{reservierenUid}" class="btn btn-primary navbar-cta">
+        <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:nav.reservieren" />
+    </f:link.page>
+    <f:render partial="Navigation/Language" arguments="{_all}" />
+</div>
+</html>

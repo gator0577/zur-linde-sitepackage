@@ -1,0 +1,25 @@
+# Zur Linde: Konfiguration für das Form Framework (TYPO3 v14.2+: wird automatisch aus Configuration/Form/<Set>/ geladen)
+name: fhooe/zur-linde-form
+label: 'Zur Linde – Formulare'
+priority: 200
+
+persistenceManager:
+  # Formulardefinitionen liegen versioniert im Sitepackage
+  allowedExtensionPaths:
+    10: 'EXT:zur_linde/Resources/Private/Forms/'
+  allowSaveToExtensionPaths: false
+  allowDeleteFromExtensionPaths: false
+
+prototypes:
+  standard:
+    formElementsDefinition:
+      Form:
+        renderingOptions:
+          templateRootPaths:
+            20: 'EXT:zur_linde/Resources/Private/Extensions/Form/Templates/'
+          partialRootPaths:
+            20: 'EXT:zur_linde/Resources/Private/Extensions/Form/Partials/'
+          # Übersetzungen für Formularfelder, Schritte, Buttons und Fehlermeldungen (EN + DE)
+          translation:
+            translationFiles:
+              20: 'EXT:zur_linde/Resources/Private/Language/Form/locallang_form.xlf'

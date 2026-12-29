@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/Jp/Jpfaq/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+<!--
+    Zur Linde: FAQ-Liste (Override von EXT:jpfaq Templates/Question/List.html)
+    Statt jQuery-Toggle ein natives Akkordeon mit <details>/<summary>:
+    funktioniert ohne JavaScript, per Tastatur und mit Screenreader.
+    Ohne Kategorie-Überschrift, Suche und „Alle anzeigen“ – wie im Mockup.
+    Bei mehr als 3 Fragen (FAQ-Seite) ist die erste Frage geöffnet, im Teaser (3 Fragen) alle geschlossen.
+-->
+<f:section name="main">
+    <f:variable name="openFirst" value="0" />
+    <f:if condition="{questions -> f:count()} > 3">
+        <f:variable name="openFirst" value="1" />
+    </f:if>
+    <div class="faq-liste">
+        <f:for each="{questions}" as="question" iteration="iterator">
+            <n:excludeAlreadyDisplayedQuestions question="{question}"/>
+            <f:variable name="open" value="0" />
+            <f:if condition="{openFirst} && {iterator.isFirst}">
+                <f:variable name="open" value="1" />
+            </f:if>
+            <f:render partial="Question/Question" arguments="{question: question, currentUid: currentUid, open: open}"/>
+        </f:for>
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,152 @@
+//
+// Header & Footer – Gasthaus Zur Linde
+//
+
+// ---------- Header ----------
+.navbar-mainnavigation {
+    background: $papier;
+    border-bottom: 1px solid $linie;
+
+    .nav-link-main {
+        font-weight: 500;
+        color: $anthrazit;
+        &:hover,
+        &.active {
+            color: $tannengruen;
+        }
+    }
+}
+
+// Desktop: Hauptmenü mittig, Button + Sprache rechts
+@media (min-width: 992px) {
+    #mainnavigation .navbar-nav {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    .navbar-cta {
+        white-space: nowrap;
+    }
+}
+
+// Mobil: Button und Sprache unter den Menüpunkten
+@media (max-width: 991.98px) {
+    .navbar-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 0 1.5rem;
+    }
+}
+
+// Sprachumschalter "DE | EN" (Header und Footer)
+.language-menu {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: .875rem;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+    li + li::before {
+        content: "|";
+        margin: 0 .4rem;
+        opacity: .5;
+    }
+    a {
+        text-decoration: none;
+    }
+    .active span {
+        font-weight: 700;
+    }
+    .inactive {
+        opacity: .5;
+    }
+}
+
+// ---------- Footer ----------
+.footer-section-content {
+    padding: 3.5rem 0 2.5rem;
+    color: $creme;
+    font-size: .9375rem;
+
+    a {
+        color: $creme;
+        text-decoration: none;
+        &:hover {
+            color: $gold-hell;
+            text-decoration: underline;
+        }
+    }
+}
+
+.footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 992px) {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+}
+
+.footer-col {
+    p,
+    ul {
+        margin: 0;
+        line-height: 1.9;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+}
+
+.footer-logo {
+    height: 56px;
+    width: auto;
+    margin-bottom: 1rem;
+}
+
+.footer-title {
+    font-size: .75rem !important;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: $gold-hell;
+    margin-bottom: .6rem !important;
+}
+
+.footer-language .language-menu {
+    margin-left: .25rem;
+}
+
+.footer-section-meta {
+    padding: 1rem 0;
+    font-size: .8125rem;
+    color: $gold-hell;
+}
+
+.footer-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+}

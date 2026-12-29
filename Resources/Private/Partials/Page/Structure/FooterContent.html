@@ -1,0 +1,63 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Zur Linde: Footer mit 4 Spalten (überschreibt das Bootstrap-Package-Partial).
+    Seiten-UIDs -> bei Bedarf anpassen (im Backend unter dem Seitentitel: [pages:NN]).
+</f:comment>
+<f:variable name="ll" value="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:" />
+<f:variable name="uid" value="{events: 18, galerie: 21, faq: 20, reservieren: 16, impressum: 15, datenschutz: 14, kundenbereich: 28}" />
+<section class="section footer-section footer-section-content">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-col footer-col-brand">
+                <f:link.page pageUid="{rootPage}" title="Gasthaus Zur Linde">
+                    <img class="footer-logo" src="{f:uri.resource(path: 'EXT:zur_linde/Resources/Public/Images/logo-zur-linde-negativ.svg')}" alt="Gasthaus Zur Linde" width="192" height="64">
+                </f:link.page>
+                <p>
+                    Lindenplatz 1, 4232 Musterort<br>
+                    <a href="tel:+43123456789">+43 1234 567 89</a><br>
+                    <a href="mailto:info@gasthaus-linde.at">info@gasthaus-linde.at</a>
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <p class="footer-title"><f:translate key="{ll}footer.hours.title" /></p>
+                <p>
+                    <f:translate key="{ll}footer.hours.line1" /><br>
+                    <f:translate key="{ll}footer.hours.line2" /><br>
+                    <f:translate key="{ll}footer.hours.line3" />
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <p class="footer-title"><f:translate key="{ll}footer.events.title" /></p>
+                <ul>
+                    <li><f:link.page pageUid="{uid.events}"><f:translate key="{ll}footer.events.rooms" /></f:link.page></li>
+                    <li><f:link.page pageUid="{uid.galerie}"><f:translate key="{ll}footer.events.gallery" /></f:link.page></li>
+                    <li><f:link.page pageUid="{uid.faq}"><f:translate key="{ll}footer.events.faq" /></f:link.page></li>
+                    <li><f:link.page pageUid="{uid.reservieren}"><f:translate key="{ll}footer.events.enquire" /></f:link.page></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <p class="footer-title"><f:translate key="{ll}footer.service.title" /></p>
+                <ul>
+                    <li>
+                        <f:link.page pageUid="{uid.impressum}"><f:translate key="{ll}footer.service.imprint" /></f:link.page>
+                        &middot;
+                        <f:link.page pageUid="{uid.datenschutz}"><f:translate key="{ll}footer.service.privacy" /></f:link.page>
+                    </li>
+                    <li><f:link.page pageUid="{uid.kundenbereich}"><f:translate key="{ll}footer.service.customer" /></f:link.page></li>
+                    <li class="footer-language">
+                        <span><f:translate key="{ll}footer.service.language" />:</span>
+                        <f:render partial="Navigation/Language" arguments="{_all}" />
+                    </li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook &#8599;</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+</html>

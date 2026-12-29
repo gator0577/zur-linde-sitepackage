@@ -1,0 +1,69 @@
+# ======================================================================
+# Zur Linde – TypoScript Setup
+# ======================================================================
+
+# Theme-SCSS (wird vom Bootstrap Package kompiliert)
+page.includeCSS {
+    theme = EXT:zur_linde/Resources/Public/Scss/Theme/theme.scss
+}
+
+# ----------------------------------------------------------------------
+# News (georgringer/news): eigene Templates und Partials
+# ----------------------------------------------------------------------
+plugin.tx_news.view {
+    templateRootPaths.10 = EXT:zur_linde/Resources/Private/Extensions/News/Templates/
+    partialRootPaths.10 = EXT:zur_linde/Resources/Private/Extensions/News/Partials/
+}
+
+# Brotkrumen auf der News-Detailseite: Titel der Meldung als letzter Eintrag
+# (wird im Partial Page/Navigation/Breadcrumb.html wieder dekodiert, siehe dort)
+page.10.variables.breadcrumbExtendedValue {
+    10 = RECORDS
+    10 {
+        if.isTrue.data = GP:tx_news_pi1|news
+        dontCheckPid = 1
+        tables = tx_news_domain_model_news
+        source.data = GP:tx_news_pi1|news
+        source.intval = 1
+        conf.tx_news_domain_model_news = TEXT
+        conf.tx_news_domain_model_news {
+            field = title
+            htmlSpecialChars = 1
+        }
+    }
+}
+
+# ----------------------------------------------------------------------
+# FAQ (jvdp/jpfaq): eigene Templates (Akkordeon), keine Original-Assets
+# ----------------------------------------------------------------------
+plugin.tx_jpfaq_faq {
+    view {
+        templateRootPaths.10 = EXT:zur_linde/Resources/Private/Extensions/Jpfaq/Templates/
+        partialRootPaths.10 = EXT:zur_linde/Resources/Private/Extensions/Jpfaq/Partials/
+    }
+    settings {
+        jquery =
+        js =
+        css =
+        fontAwesome =
+    }
+}
+
+# ----------------------------------------------------------------------
+# Frontend-Login (typo3/cms-felogin)
+# ----------------------------------------------------------------------
+plugin.tx_felogin_login {
+    # eigene Templates aus dem Sitepackage (Partials kommen weiter aus EXT:felogin)
+    view {
+        templateRootPaths.10 = EXT:zur_linde/Resources/Private/Extensions/Felogin/Templates/
+    }
+    settings {
+        # Ordner „Kundenbereich – Benutzer“
+        pages = 27
+        # nach dem Login auf „Meine Feier“ weiterleiten
+        redirectMode = login
+        redirectPageLogin = 29
+        # Seite „Kundenbereich“ – dorthin geht der Abmelden-Button
+        zurLindeLoginPage = 28
+    }
+}

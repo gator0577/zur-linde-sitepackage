@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="General" />
+<!--
+    Zur Linde: Seitenkopf der News-Seite
+    Überschrift des Inhaltselements als H1 + Kategorie-Filter als runde Buttons (Alle · Saison · Events · Wirtshaus)
+    Die Links setzen overwriteDemand[categories]; das Listen-Plugin auf derselben Seite filtert danach.
+-->
+<f:section name="content">
+    <div class="news-filter-head">
+        <f:if condition="{contentObjectData.header}">
+            <h1 class="news-filter-title">{contentObjectData.header}</h1>
+        </f:if>
+        <f:if condition="{categories}">
+            <ul class="news-filter">
+                <li>
+                    <f:link.page pageUid="{settings.listPid}" class="news-filter-pill{f:if(condition: overwriteDemand.categories, else: ' is-active')}">
+                        <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:news.filter.all" />
+                    </f:link.page>
+                </li>
+                <f:for each="{categories}" as="category">
+                    <li>
+                        <f:link.page pageUid="{settings.listPid}"
+                                     additionalParams="{tx_news_pi1: {overwriteDemand: {categories: category.item.uid}}}"
+                                     class="news-filter-pill{f:if(condition: '{overwriteDemand.categories} == {category.item.uid}', then: ' is-active')}">
+                            {category.item.title}
+                        </f:link.page>
+                    </li>
+                </f:for>
+            </ul>
+        </f:if>
+    </div>
+</f:section>
+</html>

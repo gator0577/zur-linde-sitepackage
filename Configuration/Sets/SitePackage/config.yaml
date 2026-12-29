@@ -1,0 +1,6 @@
+name: fhooe/zur-linde
+label: 'Zur Linde'
+dependencies:
+  - bootstrap-package/full
+  - georgringer/news-twb5
+  - jvdp/jpfaq

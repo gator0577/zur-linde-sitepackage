@@ -1,0 +1,46 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<!--
+    Zur Linde: eine News-Karte (Bild, Datum · Kategorie, Titel, Teaser, Weiterlesen)
+-->
+<n:excludeDisplayedNews newsItem="{newsItem}" />
+<article class="news-card articletype-{newsItem.type}" itemscope="itemscope" itemtype="https://schema.org/Article">
+    <n:link newsItem="{newsItem}" settings="{settings}" class="news-card-media" title="{newsItem.title}" tabindex="-1">
+        <f:if condition="{newsItem.mediaPreviews}">
+            <f:then>
+                <f:image image="{newsItem.mediaPreviews.0}" width="800c" height="470c"
+                         alt="{f:if(condition: newsItem.mediaPreviews.0.originalResource.alternative, then: newsItem.mediaPreviews.0.originalResource.alternative, else: newsItem.title)}"
+                         loading="lazy" />
+            </f:then>
+            <f:else>
+                <span class="news-card-noimage" aria-hidden="true"></span>
+            </f:else>
+        </f:if>
+    </n:link>
+
+    <div class="news-card-body">
+        <p class="news-card-meta">
+            <time datetime="{f:format.date(date: newsItem.datetime, format: 'Y-m-d')}" itemprop="datePublished">
+                <f:format.date format="d.m.Y">{newsItem.datetime}</f:format.date>
+            </time>
+            <f:if condition="{newsItem.firstCategory}"> · {newsItem.firstCategory.title}</f:if>
+        </p>
+
+        <h3 class="news-card-title" itemprop="headline">
+            <n:link newsItem="{newsItem}" settings="{settings}" title="{newsItem.title}" itemprop="url">{newsItem.title}</n:link>
+        </h3>
+
+        <p class="news-card-teaser" itemprop="description">
+            <f:if condition="{newsItem.teaser}">
+                <f:then><f:format.crop maxCharacters="150" respectWordBoundaries="1">{newsItem.teaser -> f:format.stripTags()}</f:format.crop></f:then>
+                <f:else><f:format.crop maxCharacters="150" respectWordBoundaries="1">{newsItem.bodytext -> f:format.stripTags()}</f:format.crop></f:else>
+            </f:if>
+        </p>
+
+        <n:link newsItem="{newsItem}" settings="{settings}" class="news-card-more" title="{newsItem.title}">
+            <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:news.readmore" /> <span aria-hidden="true">→</span>
+        </n:link>
+    </div>
+</article>
+</html>

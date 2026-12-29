@@ -1,0 +1,49 @@
+# Eigenes Content-Element 1: Raum-Karten (Mockup 04 Events, „Unsere Räume“)
+name: zurlinde/raum-karten
+typeName: zurlinde_raumkarten
+title: 'Raum-Karten'
+description: 'Räume als Karten nebeneinander: Bild, Name, Personenanzahl, Kurzbeschreibung, Button „Anfragen“'
+group: default
+basics:
+  - TYPO3/Appearance
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: background
+    type: Select
+    renderType: selectSingle
+    label: 'Hintergrund'
+    default: none
+    items:
+      - label: 'Kein Hintergrund'
+        value: none
+      - label: 'Creme (light)'
+        value: light
+  - identifier: rooms
+    type: Collection
+    label: 'Räume'
+    labelField: room_name
+    minitems: 1
+    maxitems: 6
+    fields:
+      - identifier: image
+        type: File
+        label: 'Bild'
+        allowed: common-image-types
+        minitems: 1
+        maxitems: 1
+        relationship: oneToOne
+      - identifier: room_name
+        type: Text
+        label: 'Name des Raums'
+        required: true
+      - identifier: capacity
+        type: Text
+        label: 'Personen (z. B. „bis 120 Personen“)'
+      - identifier: info
+        type: Textarea
+        label: 'Kurzbeschreibung'
+        rows: 2
+      - identifier: link
+        type: Link
+        label: 'Link für „Anfragen“'

@@ -1,0 +1,58 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="General" />
+<!--
+    Zur Linde: News-Liste
+    Template-Layout 10 = Startseite: 3 Karten nebeneinander + Überschrift + „Alle News“-Button
+    Template-Layout 20 = Detailseite „Weitere Meldungen“: 3 kompakte Karten (Bild, Titel, Weiterlesen)
+    sonst (Seite News): Meldungen untereinander, Bild links, Text rechts
+-->
+<f:section name="content">
+    <!--TYPO3SEARCH_end-->
+    <f:variable name="listClass">news-rows</f:variable>
+    <f:if condition="{settings.templateLayout} == 10"><f:variable name="listClass">news-cards-grid</f:variable></f:if>
+    <f:if condition="{settings.templateLayout} == 20"><f:variable name="listClass">news-cards-grid news-cards-compact</f:variable></f:if>
+    <div class="news-list-view news-cards" id="news-container-{contentObjectData.uid}">
+
+        <f:if condition="{settings.templateLayout} == 10 || {settings.templateLayout} == 20">
+            <div class="news-cards-head">
+                <h2 class="news-cards-title">{contentObjectData.header}</h2>
+                <f:if condition="{settings.listPid}">
+                    <f:link.page pageUid="{settings.listPid}" class="btn btn-outline-primary">
+                        <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:news.all" />
+                    </f:link.page>
+                </f:if>
+            </div>
+        </f:if>
+
+        <f:if condition="{news}">
+            <f:then>
+                <f:if condition="{settings.hidePagination}">
+                    <f:then>
+                        <div class="{listClass}">
+                            <f:for each="{news}" as="newsItem" iteration="iterator">
+                                <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                            </f:for>
+                        </div>
+                    </f:then>
+                    <f:else>
+                        <div class="{listClass}">
+                            <f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+                                <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                            </f:for>
+                        </div>
+                        <f:if condition="{settings.list.paginate.insertBelow}">
+                            <f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </f:then>
+            <f:else>
+                <div class="alert"><f:translate key="list_nonewsfound" extensionName="news" /></div>
+            </f:else>
+        </f:if>
+    </div>
+    <!--TYPO3SEARCH_begin-->
+</f:section>
+</html>

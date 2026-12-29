@@ -1,0 +1,41 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:bk2k="http://typo3.org/ns/BK2K/BootstrapPackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    Zur Linde: eigenes CE „Damals &amp; Heute“ (Content Block mit eigenem JavaScript)
+    Beide Bilder werden gleich zugeschnitten (1600×625) und übereinandergelegt.
+    Das Damals-Bild wird per CSS-Variable --pos abgeschnitten; frontend.js setzt --pos aus dem Regler.
+    Der Regler ist ein echtes <input type="range">: funktioniert mit Maus, Touch und Tastatur.
+</f:comment>
+<f:asset.css identifier="zurlinde-damals-heute" href="{cb:assetPath()}/frontend.css" />
+<f:asset.script identifier="zurlinde-damals-heute" src="{cb:assetPath()}/frontend.js" defer="true" />
+
+<bk2k:frame id="c{data.uid}" type="zurlinde_damalsheute"
+            frameClass="{data.frame_class}"
+            spaceBefore="{data.space_before_class}"
+            spaceAfter="{data.space_after_class}"
+            backgroundColor="{data.background}">
+
+    <f:if condition="{data.header}">
+        <div class="frame-header">
+            <h2 class="element-header">{data.header}</h2>
+        </div>
+    </f:if>
+
+    <f:if condition="{data.image_before} && {data.image_after}">
+        <div class="damals-heute" data-damals-heute>
+            <f:image image="{data.image_after}" width="1600c" height="625c"
+                     class="damals-heute-bild" loading="lazy" />
+            <div class="damals-heute-damals">
+                <f:image image="{data.image_before}" width="1600c" height="625c"
+                         class="damals-heute-bild" loading="lazy" />
+            </div>
+            <span class="damals-heute-linie" aria-hidden="true"></span>
+            <span class="damals-heute-griff" aria-hidden="true">‹ ›</span>
+            <input type="range" class="damals-heute-regler" min="0" max="100" value="50"
+                   aria-label="{f:translate(key: 'LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:compare.label')}" />
+        </div>
+    </f:if>
+</bk2k:frame>
+</html>
