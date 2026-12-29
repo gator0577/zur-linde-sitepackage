@@ -1,10 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Zur Linde: Footer mit 4 Spalten (überschreibt das Bootstrap-Package-Partial).
-    Seiten-UIDs -> bei Bedarf anpassen (im Backend unter dem Seitentitel: [pages:NN]).
+    Seiten-IDs kommen aus den Site Settings (zurLinde.pages.*), siehe setup.typoscript.
 </f:comment>
 <f:variable name="ll" value="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:" />
-<f:variable name="uid" value="{events: 18, galerie: 21, faq: 20, reservieren: 16, impressum: 15, datenschutz: 14, kundenbereich: 28}" />
+<f:variable name="uid" value="{settings.zurLinde.pages}" />
 <section class="section footer-section footer-section-content">
     <div class="container">
         <div class="footer-grid">

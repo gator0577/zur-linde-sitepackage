@@ -51,8 +51,8 @@
       </f:if>
 
       <div class="news-detail-actions">
-        <f:comment>UID 16 = Seite „Reservieren &amp; Anfragen“ (wie im Header-Partial MainAfter.html)</f:comment>
-        <f:link.page pageUid="16" class="btn btn-primary">
+        <f:comment>Seite „Reservieren &amp; Anfragen“ aus den Site Settings (setup.typoscript: plugin.tx_news.settings.zurLinde)</f:comment>
+        <f:link.page pageUid="{settings.zurLinde.reservierenPage}" class="btn btn-primary">
           <f:translate key="LLL:EXT:zur_linde/Resources/Private/Language/locallang_layout.xlf:nav.reservieren" />
         </f:link.page>
         <f:if condition="{settings.backPid}">

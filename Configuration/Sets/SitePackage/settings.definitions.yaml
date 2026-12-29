@@ -1,0 +1,59 @@
+# Zur Linde: Site Settings (im Backend unter Sites → Setup → Edit site settings änderbar)
+# Die Werte stehen in TypoScript als Konstanten zur Verfügung, z. B. {$zurLinde.pages.reservieren}.
+categories:
+  zurLinde:
+    label: 'Zur Linde'
+  zurLinde.pages:
+    label: 'Seiten-IDs'
+    parent: zurLinde
+
+settings:
+  zurLinde.pages.reservieren:
+    label: 'Seite „Reservieren & Anfragen“'
+    description: 'Ziel des Buttons im Header, auf der News-Detailseite und im Footer'
+    category: zurLinde.pages
+    type: int
+    default: 16
+  zurLinde.pages.events:
+    label: 'Seite „Events“'
+    category: zurLinde.pages
+    type: int
+    default: 18
+  zurLinde.pages.galerie:
+    label: 'Seite „Galerie“'
+    category: zurLinde.pages
+    type: int
+    default: 21
+  zurLinde.pages.faq:
+    label: 'Seite „FAQ“'
+    category: zurLinde.pages
+    type: int
+    default: 20
+  zurLinde.pages.impressum:
+    label: 'Seite „Impressum & Datenschutz“'
+    category: zurLinde.pages
+    type: int
+    default: 15
+  zurLinde.pages.datenschutz:
+    label: 'Seite „Datenschutz“'
+    category: zurLinde.pages
+    type: int
+    default: 14
+  zurLinde.pages.kundenbereich:
+    label: 'Seite „Kundenbereich“ (Login)'
+    description: 'Login-Seite; dorthin führt auch der Abmelden-Button'
+    category: zurLinde.pages
+    type: int
+    default: 28
+  zurLinde.pages.meineFeier:
+    label: 'Seite „Meine Feier“ (geschützt)'
+    description: 'Weiterleitung nach dem Login'
+    category: zurLinde.pages
+    type: int
+    default: 29
+  zurLinde.pages.kundenBenutzer:
+    label: 'Ordner „Kundenbereich – Benutzer“'
+    description: 'Speicherort der Frontend-Benutzer'
+    category: zurLinde.pages
+    type: int
+    default: 27
