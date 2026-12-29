@@ -23,7 +23,5 @@ page.theme.googleFont.enable: false
 page.fluidtemplate.layoutRootPath: 'EXT:zur_linde/Resources/Private/Layouts/Page/'
 page.fluidtemplate.partialRootPath: 'EXT:zur_linde/Resources/Private/Partials/Page/'
 page.fluidtemplate.templateRootPath: 'EXT:zur_linde/Resources/Private/Templates/Page/'
-news.view.templateRootPath: 'EXT:zur_linde/Resources/Private/Extensions/News/Templates/'
-news.view.partialRootPath: 'EXT:zur_linde/Resources/Private/Extensions/News/Partials/'
 
 page.theme.breadcrumb.enableLevel: 1
