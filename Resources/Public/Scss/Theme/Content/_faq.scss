@@ -1,0 +1,79 @@
+//
+// FAQ (jpFAQ, Mockup 11 + Teaser Mockup 04): Akkordeon
+//
+
+// Container „2 Columns 25%/75%“ mit Frame-Klasse „FAQ“: links Intro, rechts Fragen
+.frame-faq {
+    .frame-type-text .frame-background-none p { color: $grau; }
+    .contentcontainer {
+        align-items: start;
+        @include media-breakpoint-up('md') {
+            grid-template-columns: 1fr 1.75fr;
+            column-gap: 4.5rem;
+        }
+    }
+    .frame-header h2.element-header { font-size: 2rem; }
+    // Kontaktbox „Ihre Frage ist nicht dabei?“ (Text mit Hintergrund Light)
+    .contentcontainer .frame-background-light {
+        border-radius: 12px;
+        margin-top: 1.5rem;
+        h3.element-header {
+            font-family: $font-family-sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: $anthrazit;
+        }
+        p { font-size: .875rem; color: $grau; }
+    }
+}
+
+// Akkordeon
+.faq-liste { border-top: 1px solid $linie; }
+.faq-item { border-bottom: 1px solid $linie; }
+.faq-frage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $tannengruen;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 3px solid $altgold; outline-offset: 4px; }
+}
+.faq-icon {
+    position: relative;
+    flex: 0 0 2.125rem;
+    height: 2.125rem;
+    border-radius: 50%;
+    background: $creme;
+    transition: background-color .2s ease;
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: .7rem;
+        height: 2px;
+        background: $tannengruen;
+        transform: translate(-50%, -50%);
+    }
+    &::after { transform: translate(-50%, -50%) rotate(90deg); }
+}
+.faq-item[open] .faq-icon {
+    background: $tannengruen;
+    &::before { background: $creme; }
+    &::after { display: none; }
+}
+.faq-antwort {
+    padding: 0 3.5rem 1.5rem 0;
+    color: $grau;
+    p:last-child { margin-bottom: 0; }
+}
+// auf Creme-Hintergrund (Teaser Events): Kreise weiß
+.frame-background-light .faq-icon { background: $papier; }
+.frame-background-light .faq-item[open] .faq-icon { background: $tannengruen; }

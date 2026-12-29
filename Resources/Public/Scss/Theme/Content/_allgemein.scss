@@ -1,0 +1,55 @@
+//
+// Allgemein: Dachzeile, Überschriften, Buttons, Brotkrumen
+//
+
+// Dachzeile (Subheader) steht im Design ÜBER der Überschrift, in Altgold
+.frame-header {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+}
+.frame-header .text-center {
+    align-self: center;
+}
+// !important: Das Bootstrap Package gestaltet die Dachzeile wie eine Überschrift
+// (Schrift, Größe, Farbe, Abstand). Ohne !important gewinnt diese Regel nicht überall.
+.element-subheader {
+    font-family: $font-family-sans-serif !important;
+    font-size: .8125rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: $altgold !important;
+    margin-bottom: .75rem !important;
+}
+
+// Große Überschriften
+h1, .h1 {
+    font-size: unquote("clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem)");
+    line-height: 1.1;
+}
+h2, .h2 {
+    font-size: unquote("clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)");
+    line-height: 1.15;
+}
+
+// Buttons im Fließtext nebeneinander
+.textpic-text p .btn,
+.text p .btn {
+    margin: .25rem .5rem .25rem 0;
+}
+
+// Brotkrumen: Teil des cremefarbenen Seitenkopfs (Mockup)
+.breadcrumb-section {
+    background: $creme;
+    padding-top: 3rem;
+    font-size: .8125rem;
+    .breadcrumb { padding: 0; }
+    .breadcrumb-item,
+    .breadcrumb-item + .breadcrumb-item::before,
+    a {
+        color: $grau;
+        text-decoration: none;
+    }
+    a:hover { color: $tannengruen; }
+}

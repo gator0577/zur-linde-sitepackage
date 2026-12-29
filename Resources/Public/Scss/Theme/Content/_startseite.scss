@@ -1,0 +1,66 @@
+//
+// Startseite: Event-Teaser (grüner Hintergrund) und Infoleiste
+//
+
+.frame-background-primary {
+    // dunkles Tannengrün, Bild im Querformat mit runden Ecken
+    --frame-background: #{$tannengruen-dunkel};
+    .textpic-gallery img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    .element-subheader {
+        // !important, weil die allgemeine Dachzeilen-Farbe (Content/_allgemein.scss) auch !important ist
+        color: $gold-hell !important;
+    }
+    h1, h2, h3 {
+        color: $creme;
+    }
+    .btn-primary,
+    .btn-secondary {
+        --bs-btn-bg: #{$altgold};
+        --bs-btn-border-color: #{$altgold};
+        --bs-btn-color: #{$weiss};
+        --bs-btn-hover-bg: #{darken($altgold, 8%)};
+        --bs-btn-hover-border-color: #{darken($altgold, 8%)};
+        --bs-btn-hover-color: #{$weiss};
+    }
+}
+
+// Infoleiste – Karten (Frame „Infokarte“)
+.contentcontainer .frame.frame-infokarte,
+.frame.frame-infokarte {
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+    background: $weiss;
+    border: 1px solid $linie;
+    border-radius: 12px;
+
+    .frame-container,
+    .frame-group-container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .frame-header {
+        margin-bottom: .25rem;
+    }
+    .element-subheader {
+        font-size: .7rem;
+        margin-bottom: .4rem;
+    }
+    .element-header {
+        font-family: $font-family-sans-serif;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: $anthrazit;
+        margin: 0;
+    }
+    p {
+        font-size: .875rem;
+        color: $grau;
+        margin: 0;
+    }
+}

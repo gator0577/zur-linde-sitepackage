@@ -1,0 +1,26 @@
+//
+// Galerie (Mockup 05) und kleiner Hinweistext
+//
+
+// Bilder-Element mit Frame-Klasse „Galerie“: 3 Spalten, Querformat 3:2, runde Ecken
+.frame-galerie {
+    --gallery-gap: 1.25rem;
+    .gallery-row + .gallery-row { margin-top: var(--gallery-gap); }
+    .gallery-item img {
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: opacity .2s ease;
+    }
+    .gallery-item a:hover img { opacity: .88; }
+}
+// Kleiner grauer Hinweistext (Frame-Klasse „Hinweis“)
+.frame-hinweis p {
+    font-size: .875rem;
+    color: $grau;
+    margin-bottom: 0;
+}
+
+// Hinweis direkt unter der Galerie
+.frame.frame-galerie { padding-bottom: 1.25rem; }
+.frame.frame-hinweis { padding-top: 0; }

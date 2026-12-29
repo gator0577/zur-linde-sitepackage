@@ -1,0 +1,20 @@
+//
+// Impressum & Datenschutz (Mockup 12)
+//
+
+.frame-rechtstext {
+    .frame-inner { max-width: 46rem; }
+    .frame-header { margin-bottom: .5rem; }
+    .frame-header h2.element-header {
+        font-family: $font-family-sans-serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+    p {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: $grau;
+    }
+}
+.frame.frame-rechtstext + .frame.frame-rechtstext { padding-top: 2.5rem; }

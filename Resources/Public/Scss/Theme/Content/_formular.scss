@@ -1,0 +1,177 @@
+//
+// Formular „Reservieren & Anfragen“ (Mockup 08): Karte, Schritte, Felder, Übersicht, Danke
+//
+
+.anfrage-karte {
+    max-width: 40rem;
+    padding: 2rem 2rem 2.25rem;
+    background: $papier;
+    border: 1px solid $linie;
+    border-radius: 12px;
+}
+.anfrage-kicker {
+    margin-bottom: 1rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: $altgold;
+}
+
+// Schrittanzeige 1 – 2 – 3 – 4
+.anfrage-schritte {
+    counter-reset: schritt;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: .8125rem;
+    color: $grau;
+}
+.anfrage-schritt {
+    counter-increment: schritt;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    & + &::before {
+        content: '';
+        width: 1.5rem;
+        height: 1px;
+        margin-right: .25rem;
+        background: $linie;
+    }
+    &.is-done + &::before,
+    &.is-current::before { background: $tannengruen; }
+}
+.anfrage-schritt-nr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid $linie;
+    border-radius: 50%;
+    font-size: .6875rem;
+    font-weight: 600;
+    &::before { content: counter(schritt); }
+}
+.anfrage-schritt.is-current {
+    color: $anthrazit;
+    font-weight: 600;
+}
+.anfrage-schritt.is-current .anfrage-schritt-nr,
+.anfrage-schritt.is-done .anfrage-schritt-nr {
+    background: $tannengruen;
+    border-color: $tannengruen;
+    color: $creme;
+}
+.anfrage-schritt.is-done .anfrage-schritt-nr::before { content: '✓'; }
+.anfrage-schritt.is-done { color: $anthrazit; }
+
+// Felder
+.anfrage-karte {
+    .form-label,
+    label:not(.form-check-label) {
+        margin-bottom: .35rem;
+        font-size: .8125rem;
+        font-weight: 600;
+        color: $anthrazit;
+    }
+    .form-control,
+    .form-select {
+        padding: .75rem 1rem;
+        background-color: $papier;
+        border-color: $linie;
+        border-radius: 6px;
+        &:focus {
+            border-color: $tannengruen;
+            box-shadow: 0 0 0 .2rem rgba($tannengruen, .15);
+        }
+        &.is-invalid { border-color: $fehler; }
+    }
+    .invalid-feedback { display: block; color: $fehler; font-size: .75rem; }
+    .form-check-input:checked { background-color: $tannengruen; border-color: $tannengruen; }
+    [role="radiogroup"] { display: flex; gap: 1.5rem; }
+}
+
+// Navigation: Zurück links, Weiter/Absenden rechts
+.anfrage-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    .is-next { margin-left: auto; }
+}
+
+// Übersicht
+.anfrage-intro { margin-bottom: 1.25rem; color: $grau; }
+.anfrage-uebersicht {
+    margin-bottom: 1rem;
+    border: 1px solid $linie;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.anfrage-uebersicht-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .65rem 1rem;
+    background: $creme-dunkel;
+    h3 {
+        margin: 0;
+        font-family: $font-family-sans-serif;
+        font-size: .875rem;
+        font-weight: 600;
+        color: $anthrazit;
+    }
+}
+.anfrage-bearbeiten {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: .75rem;
+    color: $grau;
+    &:hover { color: $tannengruen; text-decoration: underline; }
+}
+.anfrage-uebersicht-liste { margin: 0; }
+.anfrage-uebersicht-zeile {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: .55rem 1rem;
+    font-size: .875rem;
+    &:nth-child(even) { background: $creme; }
+    dt { font-weight: 400; color: $grau; }
+    dd { margin: 0; color: $anthrazit; }
+}
+
+// Danke-Seite (HTML-Element auf der Seite „Danke“)
+.anfrage-danke {
+    text-align: center;
+    .anfrage-kicker, .anfrage-schritte { text-align: left; }
+    h2 { margin: 1rem 0 .75rem; font-size: 2rem; }
+    p { color: $grau; }
+}
+.anfrage-danke-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-top: 1rem;
+    border-radius: 50%;
+    background: $tannengruen;
+    color: $creme;
+    font-size: 1.75rem;
+}
+
+.anfrage-karte legend {
+    float: none;
+    margin-bottom: .35rem;
+    font-size: .8125rem;
+    font-weight: 600;
+    color: $anthrazit;
+}

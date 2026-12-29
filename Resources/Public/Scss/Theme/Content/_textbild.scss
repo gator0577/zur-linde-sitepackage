@@ -1,0 +1,31 @@
+//
+// Angepasstes CE „Text & Bild“ mit Rundbogen (Layout „Rundbogen-Bild“)
+//
+
+.textpic-arch {
+    align-items: center;
+}
+.arch-image {
+    margin: 0;
+}
+.arch-image-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 9999px 9999px 14px 14px;
+}
+.arch-image-caption {
+    margin-top: .5rem;
+    font-size: .8125rem;
+    color: $grau;
+}
+@include media-breakpoint-up('md') {
+    .textpic-arch .textpic-gallery {
+        max-width: 460px;
+    }
+    .textpic-right.textpic-arch .textpic-gallery {
+        margin-left: auto;
+    }
+}
